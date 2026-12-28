@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Azhemoth Mythic rehberi</title>
+<meta name="claude:search" content="The Worldcore raidinin ilk boss'u Azhemoth için hareketli Mythic rehberi. Dokuz mekanik kuşbakışı animasyonla gösterilir; doğru ve yanlış oynanış arasında geçilir, zaman çizelgesi, rol görevleri ve Heroic notları vardır. Koyu petrol zemin üstünde altın ve buz mavisi kristaller. WoW boss guide, raid strategy, animated.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2f36;--deep:#0a2127;--lift:#1a444d;--ink:#eef7f5;--soft:#b3cfcf;--gold:#f4bd3a;--ice:#8fdcf0;--bad:#ff7a6b;--good:#8fe0a0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Grenze Gotisch","Alegreya Sans",serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5vw,52px)}h2{font-size:34px}h3{font-size:20px;line-height:1.2;margin:0}p{margin:0}
+.in{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:6px;background:var(--lift);padding:0 14px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px}a{color:var(--ice)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .in{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;padding-top:18px;padding-bottom:12px}
+header p{color:var(--soft)}
+#tool{display:grid;grid-template-columns:216px minmax(0,1fr) 300px;gap:20px;align-items:start}
+#nav{display:grid;gap:4px}#nav small{color:var(--soft);font-size:15px;padding:8px 0 2px}
+#nav button{text-align:start;background:none;line-height:1.15;padding:6px 12px}
+#nav button:hover{background:var(--lift)}#nav button[aria-pressed=true]{background:var(--gold);color:#241a02;font-weight:700}
+#stage{position:relative;background:var(--deep);border-radius:8px;overflow:hidden}canvas{display:block;width:100%}
+#cap{min-height:58px;padding:8px 14px;background:var(--lift);font-size:18px;line-height:1.25;display:flex;align-items:center;font-weight:500}
+.ctl{display:flex;gap:8px;margin-top:8px;align-items:center}.ctl input{flex:1;accent-color:var(--gold);height:44px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sw button[aria-pressed=true]{background:var(--good);color:#06240f;font-weight:700}.sw #wr[aria-pressed=true]{background:var(--bad);color:#330803}
+#info{display:grid;gap:14px}#info h3{font-size:26px}#info .who{color:var(--gold);font-weight:700}
+#info ul{margin:0;padding-inline-start:20px}#info li{margin-bottom:5px}
+.wipe,.hc{border-radius:6px;padding:10px 12px}.wipe{background:#5a2420}.hc{background:var(--lift)}.wipe b,.hc b{display:block}
+@media(max-width:1060px){#tool{grid-template-columns:minmax(0,1fr) 270px}#nav{grid-column:1/-1;display:flex;overflow-x:auto;padding-bottom:4px}#nav button{flex:none;background:var(--lift);white-space:nowrap}#nav small{flex:none;align-self:center;padding:0 4px}}
+@media(max-width:680px){#tool{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="in"><h1>Azhemoth</h1><p>The Worldcore, boss 1. Mythic, Heroic notlarıyla. PTR verisi, raid açılınca güncellenecek.</p></div></header>
+<main>
+<div class="in" id="tool">
+ <nav id="nav" aria-label="Mekanikler"></nav>
+ <section aria-label="Animasyon">
+  <div class="sw"><button id="ok" aria-pressed="true">Doğrusu</button><button id="wr" aria-pressed="false">Wipe sebebi</button></div>
+  <div id="stage"><canvas id="cv" role="img" aria-label="Kuşbakışı mekanik animasyonu"></canvas><div id="cap"></div></div>
+  <div class="ctl"><button id="play" aria-label="Oynat veya durdur">Durdur</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Animasyon konumu"><button id="spd" aria-label="Hız">1x</button></div>
+ </section>
+ <aside id="info" aria-live="polite"></aside>
+</div>
+<style>
+.band{margin-top:clamp(28px,4vw,52px);padding-block:clamp(24px,3vw,40px);background:var(--deep)}.band h2{margin-bottom:6px}.band .n{color:var(--soft);margin-bottom:18px;max-width:70ch}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:10px}.row span{font-size:16px}
+.tr{position:relative;height:34px;border-top:1px solid #1d4a53}.tr i{position:absolute;top:0;bottom:0;background:#1a444d}
+.tr button{position:absolute;top:4px;min-height:26px;height:26px;width:12px;padding:0;border-radius:3px;background:var(--ice)}.tr .g{background:var(--gold)}.tr .r{background:var(--bad)}
+.ax{position:relative;height:24px}.ax b{position:absolute;transform:translateX(-50%);font-weight:400;font-size:14px;color:var(--soft)}
+#tip{min-height:28px;margin-top:8px;font-weight:700;color:var(--gold)}
+@media(max-width:600px){.row{grid-template-columns:84px minmax(0,1fr)}.row span{font-size:14px;line-height:1.1}.tr button{width:8px}}
+</style>
+<section class="band"><div class="in"><h2>Fight akışı, Mythic</h2><p class="n">Açık renk alanlar boss'un havada olduğu süre. Saatler cast'in başladığı an. İkinci tur, add'lerin zamanında ölmesine göre; geç kalırsa iniş yaklaşık 20 saniye kayar. Bir işarete dokununca saati çıkar ve o mekaniğin animasyonu açılır.</p><div id="tl"></div><div id="tip" aria-live="polite">0:04 ilk Slam ile başlar, döngü 34 saniyede bir döner.</div></div></section>
+<style>
+#roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:clamp(28px,4vw,48px)}#roles h3{font-size:24px;margin-bottom:8px}#roles ul{margin:0;padding-inline-start:18px}#roles li{margin-bottom:7px}
+@media(max-width:900px){#roles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#roles{grid-template-columns:1fr}}
+.gold{background:var(--gold);color:#241a02;padding-block:clamp(24px,3vw,40px)}.gold a{color:#241a02}.kill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:14px}.kill b{display:block;font-size:44px;line-height:1}@media(max-width:600px){.kill{grid-template-columns:1fr;gap:14px}}
+footer.in{padding-block:24px 40px;color:var(--soft);font-size:16px}footer p{max-width:80ch;margin-bottom:8px}
+</style>
+<section class="in" id="roles">
+ <div><h3>Tank</h3><ul><li>Her Bonecrumble Slam'den sonra swap.</li><li>Phase 2'de add'leri en az 40 yard ayır.</li><li>Add'in yüzünü raid'den dışarı çevir.</li><li>Add'in yanından ayrılma, yoksa Blast raid'e döner.</li></ul></div>
+ <div><h3>Healer</h3><ul><li>En çok hasar Stomp'tan gelir, 30 saniye sürer. Raid'i düşük HP'de bırakma.</li><li>2:00 ve 5:19 Rebound'a büyük cooldown.</li><li>Spike işaretli 4 kişiye spot heal.</li><li>Her inişten sonra hasar %10 artar.</li></ul></div>
+ <div><h3>DPS</h3><ul><li>Geode kalkanı kırılmaz, önce cast'i kes.</li><li>İki add'i aynı anda 0'a indir.</li><li>Shardling sendeyse sürekli hareket et.</li><li>İnişten sonra altın havuzda burst.</li></ul></div>
+ <div><h3>Raid lider</h3><ul><li>Her Sling'e 6 kick: Geode başına ilk cast ve iki parça.</li><li>Sling için sabit yön ver, işaretliler çakışmasın.</li><li>Spike yerlerini belirle, havuzlar orada çıkacak.</li><li>Raid'i iki kayaya önceden böl.</li></ul></div>
+</section>
+<section class="gold"><div class="in"><h2>PTR'da en çok bunlar öldürdü</h2><p>571 Mythic wipe içinde, mekaniğin ilk 3 ölümden birine sebep olduğu pull sayısı.</p><div class="kill"><div><b>271</b>Crystalline Tremor: kristalin durduğu yere yakın durmak</div><div><b>191</b>Earthfracture Stomp: raid'in düşük HP'de kalması</div><div><b>178</b>Explode: Geode cast'inin kaçması</div></div></div></section>
+<style>
+#logs{padding-block:clamp(28px,4vw,48px) 12px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px}#logs h2{grid-column:1/-1}
+.d{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:10px;align-items:center;margin-bottom:8px}.d i{display:block;height:18px;background:var(--ice);border-radius:3px}.d:first-of-type i{background:var(--gold)}.d b{text-align:end}
+#logs ul{margin:8px 0 0;padding-inline-start:20px}#logs li{margin-bottom:7px}#logs h3{margin-bottom:12px}
+@media(max-width:760px){#logs{grid-template-columns:minmax(0,1fr)}.d{grid-template-columns:130px minmax(0,1fr) 44px}}
+</style><section class="in" id="logs"><h2>Warcraft Logs kontrolü</h2>
+<div><h3>Raid'in aldığı hasar, 6:41'lik Mythic kill</h3><div class="d"><span>Earthfracture Stomp</span><i style="width:100%"></i><b>%45</b></div><div class="d"><span>Pulsing Core</span><i style="width:32%"></i><b>%15</b></div><div class="d"><span>Crumbled Azerite</span><i style="width:28%"></i><b>%12</b></div><div class="d"><span>Crystalline Rebound</span><i style="width:10%"></i><b>%4</b></div><div class="d"><span>Jagged Fists</span><i style="width:9%"></i><b>%4</b></div><div class="d"><span>Crystalline Tremor</span><i style="width:9%"></i><b>%4</b></div></div>
+<div><h3>Üç PTR kill'inde ne görüldü</h3><ul><li>İki Mythic kill'de de 36 Explode cast'inin 36'sı kesildi.</li><li>Tanklar her Slam'de sırayla değişti.</li><li>Heroic kill'de Geode çıkmadı, döngü 32 saniyeydi.</li><li>Mesafeler, kristal çarpışması ve 6 kat hasar bu log'lardan kontrol edilmedi.</li></ul><p>Log'lar: <a href="https://www.warcraftlogs.com/reports/6HMdfk3TXZyczmDJ?fight=23">Mythic 6:41</a>, <a href="https://www.warcraftlogs.com/reports/VNndj91CXRhQfFrZ?fight=10">Mythic 6:57</a>, <a href="https://www.warcraftlogs.com/reports/grMmdXDNYWB6z34A?fight=3">Heroic 5:47</a>. 3 ve 10 Aralık testleri; Sling sonradan değişti.</p></div></section>
+</main>
+<footer class="in"><p>Animasyonlar bu rehber için çizildi. Oyuncu yerleri temsili, bazı süreler kısaltıldı.</p><p>Mekanik bilgileri, süreler ve wipe sayıları: <a href="https://hexweaver.win/grimoire/">Hexweaver Grimoire</a> (gerçek pull kayıtları da orada). Ek kaynak: <a href="https://overgear.com/guides/wow/the-worldcore-raid-guide/">Overgear Worldcore rehberi</a>. 28 Aralık 2026 itibarıyla PTR bilgisi.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d');
+const C={gold:'#f4bd3a',ice:'#8fdcf0',bad:'#ff7a6b',tank:'#5aa2ff',heal:'#8fe0a0',dps:'#e9e2d0',ink:'#eef7f5'};
+let W=600,H=540,S=5;
+const X=x=>W/2+x*S,Y=y=>H/2+y*S,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),ez=p=>p*p*(3-2*p),pol=(a,r)=>[Math.cos(a*Math.PI/180)*r,Math.sin(a*Math.PI/180)*r];
+function circ(x,y,r,f,s,lw=2,d=[]){c.beginPath();c.arc(X(x),Y(y),Math.max(0,r*S),0,7);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=lw;c.setLineDash(d);c.stroke();c.setLineDash([])}}
+function line(x,y,a,b,s,lw=2,d=[]){c.beginPath();c.moveTo(X(x),Y(y));c.lineTo(X(a),Y(b));c.strokeStyle=s;c.lineWidth=lw;c.setLineDash(d);c.stroke();c.setLineDash([])}
+function lab(x,y,t,col=C.ink,sz=14){c.font=`700 ${sz}px "Alegreya Sans",sans-serif`;c.textAlign='center';c.textBaseline='middle';const w=c.measureText(t).width/2+5,px=cl(X(x),w+4,W-w-4),py=cl(Y(y),14,H-14);c.fillStyle='rgba(6,22,26,.85)';c.fillRect(px-w,py-sz*.7,w*2,sz*1.4);c.fillStyle=col;c.fillText(t,px,py)}
+function cry(x,y,col,r=3){c.beginPath();[[0,-1.5],[.8,-.4],[.5,1],[-.5,1],[-.8,-.4]].forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](X(x+a*r),Y(y+b*r)));c.closePath();c.fillStyle=col;c.fill();c.beginPath();[[0,-1.5],[.8,-.4],[.5,1],[0,1]].forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](X(x+a*r),Y(y+b*r)));c.closePath();c.fillStyle='rgba(0,0,0,.22)';c.fill()}
+function boss(x,y,k=1){for(let i=0;i<7;i++){const a=i*51.4-90,[p,q]=pol(a,5.5*k),[u,v]=pol(a+90,2*k);c.beginPath();c.moveTo(X(x+p*1.55),Y(y+q*1.55));c.lineTo(X(x+u),Y(y+v));c.lineTo(X(x-u),Y(y-v));c.closePath();c.fillStyle=i%2?'#4e9fc0':C.gold;c.fill()}circ(x,y,4*k,'#d9efF2','#17434d',2)}
+function cone(x,y,a,w,r,f){c.beginPath();c.moveTo(X(x),Y(y));c.arc(X(x),Y(y),r*S,(a-w/2)*Math.PI/180,(a+w/2)*Math.PI/180);c.closePath();c.fillStyle=f;c.fill()}
+function bar(x,y,p,col,w=12){c.fillStyle='#06161a';c.fillRect(X(x-w/2),Y(y),w*S,8);c.fillStyle=col;c.fillRect(X(x-w/2)+1,Y(y)+1,(w*S-2)*cl(p),6)}
+function rock(x,y){c.beginPath();[[-5,3],[-4,-3],[0,-5],[4,-3],[5,3],[0,5]].forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](X(x+a),Y(y+b)));c.closePath();c.fillStyle='#8b9a93';c.fill();c.strokeStyle='#dfe9e2';c.lineWidth=2;c.stroke()}
+function boom(t,t0,x=0,y=0,r=60){if(t<t0)return;const p=pr(t,t0,t0+1);circ(x,y,r*p,`rgba(255,90,70,${.55*(1-p*.6)})`);if(p>.5)lab(0,0,'WIPE',C.bad,34)}
+const ro=i=>i<2?'tank':i<6?'heal':'dps';
+const B=[[0,-9],[7,-8],[-14,15],[14,15],[-6,21],[6,21],...[20,50,80,110,140,165].map(a=>pol(a,9)),[-22,8],[22,8],[-19,22],[19,22],[-12,28],[12,28],[-27,16],[27,16]];
+function path(k,t){if(t<=k[0][0])return[k[0][1],k[0][2]];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],p=ez(pr(t,a[0],b[0]));return[a[1]+(b[1]-a[1])*p,a[2]+(b[2]-a[2])*p]}const l=k[k.length-1];return[l[1],l[2]]}
+const go=(i,...k)=>[[0,...B[i]],...k];
+const SA=[-150,-90,-30,30,90,150],SM=[12,16,13,15,17,14],BL=[2,4];
+const slP=(n,w)=>w&&(n==0||n==5)?[-27,0]:pol(SA[n],27);
+function slC(n,t,w){const a=pol(SA[n],15),p=slP(n,w),d=[p[0]-a[0],p[1]-a[1]],l=Math.hypot(...d),u=[d[0]/l,d[1]/l],b=a[0]*u[0]+a[1]*u[1],s=-b+Math.sqrt(b*b-a[0]**2-a[1]**2+48**2),q=pr(t,9,10.3)*s,m=w&&(n==0||n==5)?Math.min(q,l):q;return{p:[a[0]+u[0]*m,a[1]+u[1]*m],a,e:[a[0]+u[0]*s,a[1]+u[1]*s]}}
+const G=[[37,-26],[-37,26]],A=[[-25,-6],[25,-6]],SP=[[-36,-22],[36,-22],[-40,14],[40,14]],SI=[12,13,18,19],RB=[-160,-115,-65,-20,20,65,115,160];
+const mid=i=>{const s=i%2?1:-1;return[A[+(s>0)][0]-s*(5+(i%5)*1.6),-1+(i%4)*4]};
+const hide=(i,r)=>{const s=i%2,a=A[s],l=Math.hypot(...a),u=[a[0]/l,a[1]/l],k=l+7+(i%5)*2.4,o=((i>>1)%3-1)*2.2+r;return[u[0]*k-u[1]*o,u[1]*k+u[0]*o]};
+const SC=[
+{id:'slam',ph:1,n:'Bonecrumble Slam',who:'Tanklar',d:10,st:6,
+ do:['Tek tank\'a çok ağır vuruş. 50 saniye boyunca aynı tank bir sonrakini 6 kat yer.','Slam 34 saniyede bir gelir, yani her Slam\'den sonra swap.'],bad:'Aynı tank\'ın üst üste iki Slam yemesi.',hc:'Mekanik aynı, döngü 32 saniye.',
+ cap:[[0,'Slam geliyor, boss tank 1\'de'],[2.2,'Slam vurdu: tank 1 artık 6 kat hasar alır'],[4,'Tank 2 taunt atar'],[7,'Sıradaki Slam temiz tank\'a gelir']],wc:[[0,'Slam geliyor, boss tank 1\'de'],[2.2,'Tank 1 debuff aldı'],[4,'Taunt gelmedi'],[7,'İkinci Slam 6 kat vurur, tank ölür']],
+ kf:()=>({0:go(0,[3.5,...B[0]],[5,-9,-8]),1:go(1,[3.5,...B[1]],[5,2,-9])}),dead:w=>w?{0:7.2}:{},
+ u(t,w){const T=t>4.5&&!w?1:0,p=pos(T,t);for(const h of[2,7]){const q=pr(t,h-1.4,h);if(t>h-1.4&&t<h+.4)cone(0,0,Math.atan2(p[1],p[0])*180/Math.PI,40,16*q,t>h?'rgba(255,255,255,.7)':'rgba(255,122,107,.45)')}},
+ o(t,w){const a=pos(0,t),b=pos(1,t);if(t>2.2)lab(a[0]-3,a[1]-6,'6x hasar',C.bad);if(!w&&t>4)lab(b[0]+8,b[1]-6,'Taunt',C.gold);if(!w&&t>7.2)lab(b[0]+10,b[1],'Slam',C.ink)}},
+{id:'stomp',ph:1,n:'Earthfracture Stomp',who:'Herkes, healerlar',d:12,st:6,
+ do:['Kaçış yok: 30 saniye boyunca her 3 saniyede yaklaşık %20 HP gider.','Boss\'un durduğu yerde çatlak zemin kalır, içinden çık.','Healer cooldown\'larını Stomp\'lara paylaştır.'],bad:'Stomp başlarken raid\'in zaten düşük HP\'de olması.',hc:'Mekanik aynı, hasar daha düşük.',
+ cap:[[0,'Stomp\'tan önce raid full HP'],[2,'Stomp: herkes hasar almaya başlar'],[4,'Healer cooldown\'ları devrede, çatlaktan çıkılır'],[10,'Raid sonraki Stomp\'a hazır']],wc:[[0,'Raid %55 HP ile giriyor'],[2,'Stomp: herkes hasar almaya başlar'],[5,'İyileştirme yetişmiyor'],[7.4,'Raid düşer']],
+ kf:()=>Object.fromEntries(B.map((b,i)=>[i,go(i,[3,...b],[5,b[0]+(i<2||i>5&&i<12?17:4),b[1]])])),dead:w=>w?Object.fromEntries(B.map((_,i)=>[i,6.6+(i*7%20)*.12])):{},bs:t=>path([[0,0,0],[3,0,0],[5,17,0]],t),
+ u(t){if(t>2){circ(0,0,10,'rgba(244,189,58,.25)',C.gold,2,[6,5]);const p=(t-2)%1;if(t<9.5)circ(0,0,58*p,null,`rgba(255,122,107,${.7*(1-p)})`,5)}},
+ o(t){if(t>2)lab(0,14,'Çatlak zemin',C.gold)},hp:(t,w)=>{const s=w?.55:1;if(t<2)return s;const q=((t-2)%1);return w?cl(s-(t-2)*.12,0):cl(.84-.16*q+(t>8.5?(t-8.5)*.1:0),0,1)}},
+{id:'sling',ph:1,n:'Crystalline Sling',who:'İşaretli 6 kişi',d:15,st:8,
+ do:['Kristal, işaretli oyuncunun üstünden geçip odanın kenarına uçar. 8 saniyen var.','Kendi kristalinin hattında dışarı git, diğer işaretlilerden uzak dur.','Altın kristal kenarda patlar (46 yard): durduğu noktaya 10 yarddan yakın olma.','Mavi kristal Geode bırakır.'],bad:'İki altın kristalin çarpışması. PTR\'da çoğunlukla pull\'u bitirdi.',hc:'Mavi kristal ve Geode yok, bütün kristaller çarpışabilir.',
+ cap:[[0,'6 oyuncu işaretlenir, kristaller yükselir'],[2,'Herkes kendi yönüne açılır'],[7,'Hatlar ayrı, kimse çakışmıyor'],[9,'Kristaller kenara uçar'],[12.2,'Altınlar şok dalgası yayar, maviler Geode bırakır']],wc:[[0,'6 oyuncu işaretlenir'],[2,'Soldaki iki oyuncu aynı yere gidiyor'],[7,'İki altın hat kesişiyor'],[9,'Kristaller çarpışır']],
+ kf:w=>Object.fromEntries(SM.map((i,n)=>[i,go(i,[1.4,...B[i]],[5.5,...slP(n,w)])])),dead:w=>w?Object.fromEntries(B.map((_,i)=>[i,10.2])):{},
+ u(t,w){SM.forEach((i,n)=>{const col=BL.includes(n)?C.ice:C.gold,k=slC(n,t,w);if(t>.8&&t<9)line(...k.a,...k.e,col,2,[8,6]);if(!w&&t>12.2&&!BL.includes(n)){const p=pr(t,12.2,14);circ(...k.e,46*p,null,`rgba(244,189,58,${.9*(1-p)})`,4)}if(!w&&t>10.3&&t<12.4&&!BL.includes(n))circ(...k.e,10,'rgba(255,122,107,.3)',C.bad,1)})},
+ o(t,w){SM.forEach((i,n)=>{const k=slC(n,t,w);if(t>.8){const b=BL.includes(n);cry(...k.p,b?C.ice:C.gold,b&&t>12.2?4:3);if(b&&t>12.2&&!w)lab(k.p[0],k.p[1]-7,'Geode',C.ice)}if(t<10&&t>.4){const p=pos(i,t);circ(...p,3,null,C.ink,2)}});if(w)boom(t,10,-27,0)}},
+{id:'geode',ph:1,n:'Explosive Geode',who:'Kick, stun, grip',d:16,st:7,
+ do:['Her Sling\'de kenarda 2 Geode çıkar, 8 saniyelik Explode cast eder.','Cast\'i kes: kalkan düşer ve iki parçaya bölünür. İlk Geode\'u da öldür.','Her parça bir kez daha cast eder, onları da kes ve öldür.','Toplam: her Sling\'de 6 cast. İlk parçalar kick\'ten hemen sonra cast\'e başlar, sıradaki kick hazır olsun.','Purge ve Spellsteal de cast\'i durdurur.'],bad:'Tek bir cast\'in bitmesi. Raid cooldown\'ı kurtarmaz.',hc:'Heroic\'te yok.',
+ cap:[[0,'İki kenarda birer Geode, 8 saniyelik cast'],[2,'Ekip ikiye ayrılır'],[5,'İlk kick: kalkan düşer, ikiye bölünür'],[6.2,'Parçalar tekrar cast eder'],[8.5,'İkinci ve üçüncü kick, sonra hepsi öldürülür']],wc:[[0,'İki kenarda birer Geode'],[5,'İlk kick\'ler geldi, parçalar çıktı'],[8.5,'Soldaki bir parçaya kick kalmadı'],[14,'Explode bitti']],
+ kf:()=>Object.fromEntries([6,8,10,13,15,7,9,11,12,14].map((i,k)=>{const g=G[+(k>4)],s=Math.sign(g[0]);return[i,go(i,[1,...B[i]],[4,g[0]-s*(9+(k%2)*3),g[1]+(k%5-2)*4])]})),dead:w=>w?Object.fromEntries(B.map((_,i)=>[i,14.3])):{},
+ o(t,w){G.forEach((g,s)=>{const kill=w&&s?99:11.5;if(t<5){cry(...g,C.ice,4);circ(...g,6.5,null,C.ink,3);bar(g[0],g[1]+8,pr(t,1,9),C.bad);lab(g[0],g[1]-10,'Explode',C.bad)}else{if(t<5.8)lab(g[0],g[1]-10,'KICK',C.good||C.heal,18);if(t<8)cry(...g,'#5f97a6',3);[[-5,-5],[5,5]].forEach(([a,b],h)=>{const p=ez(pr(t,5,6)),x=g[0]+a*p,y=g[1]+b*p,miss=w&&s&&h;if(t<(miss?14:kill)){cry(x,y,C.ice,2.6);if(t>6.2&&(t<8.5||miss)){circ(x,y,4.4,null,C.ink,2);bar(x,y+5,pr(t,6.2,14.2),C.bad,9)}if(!miss&&t>8.5&&t<9.4)lab(x,y-6,'KICK',C.heal,15);if(miss&&t>9)lab(x,y-7,'Kick yok',C.bad)}})}});if(w)boom(t,14.2,-32,31)}},
+{id:'spikes',ph:1,n:'Rupturing Spikes',who:'İşaretli 4 kişi',d:11,st:5,
+ do:['4 oyuncu işaretlenir, 6 saniye hasar alır, sonra altlarından diken çıkar.','Herkesten en az 8 yard uzağa, tercihen kenara git.','Diken çıkınca bıraktığı çatlaktan çık.'],bad:'Dikeni raid\'in içine bırakmak ya da işaretliye heal yetişmemesi.',hc:'Mekanik aynı, hasar daha düşük.',
+ cap:[[0,'4 oyuncu işaretlenir'],[1.5,'Kenara, herkesten uzağa'],[6.8,'Dikenler çıkar'],[8,'Çatlaktan çıkıp raid\'e dön']],wc:[[0,'4 oyuncu işaretlenir'],[1.5,'Biri raid\'in içinde kaldı'],[6.8,'Diken yanındakilere de vurur']],
+ kf:w=>Object.fromEntries(SI.map((i,n)=>w&&n==3?[i,go(i,[2,...B[i]],[5,8,21])]:[i,go(i,[1,...B[i]],[5,...SP[n]],[7.2,...SP[n]],[9.5,SP[n][0]*.55,SP[n][1]*.8+3])])),dead:w=>w?{19:7,5:7.1,17:7.2,3:7.3,4:7.5}:{},
+ u(t,w){SI.forEach((i,n)=>{const p=t<6.8?pos(i,t):w&&n==3?[8,21]:SP[n];if(t>.6)circ(...p,8,t>6.8?'rgba(244,189,58,.3)':'rgba(255,122,107,.22)',t>6.8?C.gold:C.bad,2,t>6.8?[]:[6,5])})},
+ o(t,w){SI.forEach((i,n)=>{const p=w&&n==3?[8,21]:SP[n],q=pr(t,6.8,7.1);if(t>6.8&&t<8.6)for(const a of[0,120,240]){const z=pol(a,3);cry(p[0]+z[0],p[1]+z[1],C.gold,2.6*q)}})}},
+{id:'rebound',ph:1,n:'Crystalline Rebound',who:'Herkes, healerlar',d:11,st:4,
+ do:['Üçüncü Sling\'den sonra altın kristaller boss\'a geri uçar.','Herkes 2 saniye arayla 4 vuruş yer, toplamı neredeyse full HP.','Kristal hatlarından en az 4 yard uzak dur.','Büyük raid cooldown\'ı buraya.'],bad:'4 vuruşa cooldown\'sız girmek ya da hattın üstünde durmak.',hc:'Aynı mekanik, ilk Rebound 1:36\'da.',
+ cap:[[0,'Kenarda altın kristaller bekliyor'],[2,'Hatlar görünür, aralara gir'],[3,'4 vuruş: raid cooldown\'ları'],[5,'Kristaller boss\'a döner'],[9.4,'Boss havalanır, Phase 2']],wc:[[0,'Raid %70 HP, cooldown yok'],[3,'4 vuruş başlıyor'],[5,'Hatta duranlar kristali de yer'],[8.6,'Raid son vuruşta düşer']],
+ kf:w=>Object.fromEntries(B.map((b,i)=>{const g=[-137,-90,-42,0,42,90,137,180][i%8]+(w&&i%3==0?22:0),p=pol(g,16+(i%5)*4);return[i,go(i,[.5,...b],[2.8,...p])]})),dead:w=>w?Object.fromEntries(B.map((_,i)=>[i,i%3?8.8+i*.03:5.8])):{},
+ u(t){if(t>2&&t<8.6)RB.forEach(a=>line(...pol(a,8),...pol(a,48),'rgba(255,122,107,.32)',8*S,[]));[3,5,7,9].forEach(h=>{const p=t-h;if(p>0&&p<.8)circ(0,0,58*p/.8,null,`rgba(255,122,107,${1-p})`,6)})},
+ o(t,w){RB.forEach((a,n)=>{const r=48-42*ez(pr(t,5+(n%2)*1.2,6.6+(n%2)*1.2));if(r>7)cry(...pol(a,r),C.gold)})},hp:(t,w)=>{const n=[3,5,7,9].filter(h=>t>h).length;return cl((w?.7:1)-n*.23+(w?0:n*.13+(t>9.5?.2:0)))}},
+{id:'adds',ph:2,n:'Unbound Azerite',who:'Tanklar ve DPS',d:12,st:5,
+ do:['İki add\'i en az 40 yard ayır, yakınsa daha sert vururlar.','Yüzlerini dışarı çevir: Radiant Blast 45 derecelik koni.','İkisini aynı anda 0\'a indir. Biri kaya olunca diğeri 5 saniyede bir %30 güçlenir.','Kayalar inişte siperin olacak. İkisi de erken ölürse boss yaklaşık 20 saniye erken iner.'],bad:'Bir add\'i erken öldürüp diğerini bırakmak.',hc:'Aynı kurallar, raid hasarı daha düşük. Phase 2 1:44\'te başlar.',
+ cap:[[0,'Boss havada. Add\'ler 40+ yard ayrı'],[3,'Koniler dışarı bakar, DPS ikiye bölünür'],[6,'HP\'ler eşit iner'],[10,'İkisi birlikte kaya olur']],wc:[[0,'Boss havada. Add\'ler 40+ yard ayrı'],[3,'Bütün DPS sol add\'de'],[6,'Sol add kaya oldu, sağdaki güçleniyor'],[9.5,'Sağ tank ölür']],
+ kf:w=>Object.fromEntries(B.map((b,i)=>{if(i<2)return[i,go(i,[2,A[i][0]+(i?9:-9),A[i][1]])];const m=mid(w&&i>5?i-i%2:i);return[i,go(i,[2.5,...m])]})),dead:w=>w?{1:9.6}:{},nb:1,
+ hpA:(t,w,s)=>w?(s?1-pr(t,1,40):1-pr(t,1,6)):1-pr(t,1,10),
+ u(t,w){line(A[0][0]+7,-19,A[1][0]-7,-19,C.ink,2,[6,5]);A.forEach((a,s)=>{if(this.hpA(t,w,s)>0&&t%3>1)cone(...a,s?0:180,45,20,`rgba(255,122,107,${t%3>2.6?.75:.35})`)})},
+ o(t,w){lab(0,-19,'40+ yard');A.forEach((a,s)=>{const h=this.hpA(t,w,s);if(h<=0){rock(...a);lab(a[0],a[1]+9,'Kaya')}else{const g=w&&s&&t>6?1+(t-6)*.12:1;cry(...a,g>1?C.bad:C.gold,4*g);bar(a[0],a[1]-13,h,C.gold);lab(a[0],a[1]-17,g>1?'+%30, +%60...':'%'+Math.ceil(h*100),g>1?C.bad:C.ink)}})}},
+{id:'deluge',ph:2,n:'Radiant Deluge ve Shardling',who:'Herkes',d:13,st:5,
+ do:['Boss kenarda durup 3 halka altın küre yollar: en az 20 yard uzak dur, aralardan geç.','Üç halka da geçmeden yaklaşma.','Her havalanışta 12 oyuncuya birer Shardling gelir. Seni kovalıyorsa durma: her vuruşu üst üste binen bleed bırakır (animasyonda biri gösteriliyor).'],bad:'Boss\'a 15 yarddan yakın olmak ya da Shardling\'den 3 bleed almak.',hc:'Mekanik aynı, hasar daha düşük. İncelenen 22 kişilik kill\'de 13 Shardling geldi.',
+ cap:[[0,'Boss kenarda duruyor, 20 yard dışına çık'],[2,'Birinci halka: küreler uzakta seyrekleşir'],[4.5,'İkinci halka. Shardling hedefi koşmaya devam eder'],[7,'Üçüncü halka geçene kadar bekle'],[10,'Temiz']],wc:[[0,'Dört oyuncu boss\'un dibinde'],[2,'Küreler burada sıkışık'],[4.5,'Üst üste yanma, ölümler başlar'],[7,'Duran oyuncu 3 bleed aldı']],
+ kf:w=>Object.fromEntries(B.map((b,i)=>{if(i==18)return[i,w?go(i,[3,-26,16]):go(i,[2,-38,8],[5,-22,32],[8,8,38],[11,34,22])];if(w&&i>5&&i<10)return[i,go(i,[1.5,(i-7.5)*5,-31+(i%2)*3])];const q=pol(50+20*(i%5),38+10*(i/5|0));return[i,go(i,[1.8,q[0],q[1]-42])]})),dead:w=>w?{6:4.6,7:5,8:4.8,9:5.3,18:8}:{},nb:1,
+ u(t){circ(0,-42,20,'rgba(255,122,107,.16)',C.bad,2,[8,6])},
+ o(t,w){boss(0,-42);lab(0,-19,'20 yard',C.bad);[1.5,4,6.5].forEach((h,k)=>{const r=(t-h)*16;if(r>4&&r<96)for(let a=0;a<18;a++){const p=pol(a*20,r);circ(p[0],p[1]-42,1.5,C.gold,'#fff3c9',1)}});const q=pos(18,Math.max(0,t-(w?.35:.9)));if(t>1&&t<12){const x=w&&t>3?-23.5:q[0],y=w&&t>3?16:q[1];cry(x,y,C.bad,2.2);const p=pos(18,t);if(!w||t<8)line(x,y,...p,C.bad,2,[4,4]);lab(p[0],p[1]+6,w&&t>4?Math.min(3,Math.floor((t-2.5)/1.6))+' bleed':'Kaç',C.bad)}}},
+{id:'descent',ph:2,n:'Shattering Descent',who:'Herkes',d:13,st:6,
+ do:['Boss hep aynı noktaya, odanın ortasına yakın iner.','Kaya, seninle iniş noktasının tam arasında olsun. Mor çizgiler güvenli şeridi gösterir.','İnince çatlaklar altın havuza döner: içinde yaklaşık 2 kat hasar ve heal, ama her 2 saniyede hasar yersin.','Her iniş boss\'u %10 güçlendirir.'],bad:'Kayanın arkası yerine yanında durmak: hasar ve 10 saniye stun.',hc:'Aynı kurallar. PTR Heroic wipe\'larında ilk ölümlerin daha büyük bir payı buradan geldi.',
+ cap:[[0,'İki kaya hazır, raid ikiye bölünür'],[3,'Kayanın arkasındaki şeride gir'],[6.5,'Boss iner, kaya darbeyi keser'],[8.5,'Altın havuzda burst, HP düşünce çık']],wc:[[0,'İki kaya hazır'],[3,'Bazıları kayanın yanında kaldı'],[6.5,'Boss iner: siper dışındakiler vurulur'],[7.5,'10 saniye stun ve sürekli hasar']],
+ kf:w=>Object.fromEntries(B.map((b,i)=>{const h=hide(i,w&&i%4<2?13:0),a=[i,go(i,[1,...b],[4.5,...h])];if(!w)a[1].push([7.8,...h],[9.8,i<2?(i?5:-5):(i%2?1:-1)*(12+i%5*2),i<2?-8:14+(i%4)*4]);return a})),dead:()=>({}),nb:1,
+ u(t,w){A.forEach(a=>{const l=Math.hypot(...a),u=[a[0]/l,a[1]/l],g=5;if(t<8)for(const s of[-g,g])line(a[0]-u[1]*s,a[1]+u[0]*s,u[0]*50-u[1]*s,u[1]*50+u[0]*s,'#c79bff',3)});if(t<6.5)circ(0,0,4+10*pr(t,0,6.5),'rgba(255,122,107,.35)',C.bad,3,[6,5]);if(t>6.5&&t<8){const p=pr(t,6.5,7.4);circ(0,0,56*p,`rgba(255,122,107,${.4*(1-p)})`,C.bad,4)}if(t>7.5)[[-16,20],[16,20]].forEach(p=>circ(...p,11*(1-pr(t,8,18)),'rgba(244,189,58,.55)',C.gold,2))},
+ o(t,w){if(t<9)A.forEach(a=>rock(...a));if(t>5.6)boss(0,0,.4+.6*pr(t,5.6,6.5));if(!w&&t>8.4)lab(0,33,'2x hasar havuzu',C.gold);if(w&&t>7)B.forEach((_,i)=>{if(i%4<2){const p=pos(i,t);circ(...p,3,null,C.bad,3)}});if(w&&t>7.4)lab(0,18,'10 sn stun',C.bad,20)}}
+];
+let s=SC[2],w=false,t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,sp=1,kf={},dead={},last=0;
+function pos(i,t){const k=kf[i],d=dead[i],q=d!=null?Math.min(t,d):t,p=k?path(k,q):B[i];return[p[0],p[1]]}
+function frame(){
+ c.clearRect(0,0,W,H);c.fillStyle='#0a2127';c.fillRect(0,0,W,H);
+ circ(0,0,52,'#24383a','#5b7670',3);c.strokeStyle='#304a4b';c.lineWidth=2;for(const[a,b,r,k]of[[20,38,60,20],[-140,30,-120,46],[100,30,80,47],[170,20,150,44]]){const p=pol(a,b),q=pol(r,k);line(...p,...q,'#304a4b',2)}
+ s.u?.(t,w);const bp=s.bs?.(t)||[0,0];if(!s.nb)boss(...bp);
+ B.forEach((_,i)=>{const p=pos(i,t),x=dead[i]!=null&&t>=dead[i];if(x){line(p[0]-1.4,p[1]-1.4,p[0]+1.4,p[1]+1.4,C.bad,3);line(p[0]-1.4,p[1]+1.4,p[0]+1.4,p[1]-1.4,C.bad,3)}else if(i<2){c.fillStyle=C.tank;c.fillRect(X(p[0]-1.8),Y(p[1]-1.8),3.6*S,3.6*S);c.strokeStyle='#06161a';c.lineWidth=2;c.strokeRect(X(p[0]-1.8),Y(p[1]-1.8),3.6*S,3.6*S)}else circ(...p,1.7,C[ro(i)],'#06161a',2)});
+ s.o?.(t,w);
+ if(s.hp){const h=s.hp(t,w);bar(0,46,h,h<.35?C.bad:C.heal,50);lab(0,43,'Raid HP (temsili)')}
+ c.font='500 14px "Alegreya Sans",sans-serif';c.textAlign='left';c.textBaseline='middle';let x=10;for(const[n,k]of[['Tank','tank'],['Healer','heal'],['DPS','dps']]){c.fillStyle=C[k];c.fillRect(x,10,11,11);c.fillStyle=C.ink;c.fillText(n,x+16,16);x+=c.measureText(n).width+30}
+ const q=(w?s.wc:s.cap).filter(e=>t>=e[0]).pop()[1];if($('cap').textContent!==q)$('cap').textContent=q;
+ if(document.activeElement!==$('seek')||on)$('seek').value=t/s.d*1000;
+}
+function ui(){$('play').textContent=on?'Durdur':'Oynat';$('spd').textContent=String(sp).replace('.',',')+'x';$('ok').setAttribute('aria-pressed',!w);$('wr').setAttribute('aria-pressed',w);document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===s.id))}
+function load(z,bad){s=z;w=bad;kf=s.kf(w);dead=s.dead(w);t=on?0:s.st;ui();$('info').innerHTML=`<div><h3>${s.n}</h3><span class="who">${s.who}</span></div><ul>${s.do.map(d=>`<li>${d}</li>`).join('')}</ul><div class="wipe"><b>Wipe sebebi</b>${s.bad}</div><div class="hc"><b>Heroic</b>${s.hc}</div>`;frame()}
+$('nav').innerHTML=[1,2].map(p=>`<small>Phase ${p}</small>`+SC.filter(z=>z.ph==p).map(z=>`<button data-i="${z.id}">${z.n}</button>`).join('')).join('');
+const byId=i=>SC.find(z=>z.id===i);
+function open(i){history.replaceState(null,'','#'+i);load(byId(i),false)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)open(b.dataset.i)};
+$('ok').onclick=()=>load(s,false);$('wr').onclick=()=>load(s,true);
+$('play').onclick=()=>{on=!on;ui()};$('spd').onclick=()=>{sp={1:.5,.5:2,2:1}[sp];ui()};
+$('seek').oninput=e=>{on=false;t=e.target.value/1000*s.d;ui();frame()};
+addEventListener('hashchange',()=>{const z=byId(location.hash.slice(1));if(z)load(z,false)});
+const TL=[['Slam','slam','',['0:04','0:38','1:12','1:46','3:23','3:57','4:31','5:05']],['Stomp','stomp','r',['0:10','0:44','1:18','1:52','3:29','4:03','4:37','5:11']],['Sling','sling','g',['0:19','0:53','1:27','3:38','4:12','4:46']],['Geode cast','geode','r',['0:30','1:04','1:38','3:49','4:23','4:57']],['Spikes','spikes','g',['0:32','1:06','1:40','3:51','4:25','4:59']],['Rebound','rebound','r',['2:00','5:19']],['Add\'ler','adds','',['2:16','5:35']],['Deluge','deluge','g',['2:26','2:46','5:45','6:05']],['İniş','descent','r',['3:04','6:22']]],sec=m=>{const[a,b]=m.split(':');return a*60+ +b};
+$('tl').innerHTML=TL.map(([n,i,k,m])=>`<div class="row"><span>${n}</span><div class="tr"><i style="left:${128/4.2}%;width:${56/4.2}%"></i><i style="left:${327/4.2}%;width:${55/4.2}%"></i>${m.map(q=>`<button class="${k}" style="left:${sec(q)/4.2}%" data-i="${i}" data-t="${q} ${n}" aria-label="${q} ${n}"></button>`).join('')}</div></div>`).join('')+`<div class="row"><span></span><div class="ax">${[0,1,2,3,4,5,6].map(m=>`<b style="left:${m*60/4.2}%">${m}:00</b>`).join('')}</div></div>`;
+$('tl').onmouseover=$('tl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tip').textContent=b.dataset.t;if(e.type==='click')open(b.dataset.i)};
+const ro1=new ResizeObserver(()=>{const d=devicePixelRatio||1;W=$('stage').clientWidth;H=Math.round(W*.92);S=W/116;cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);frame()});
+load(byId(location.hash.slice(1))||SC[2],false);ro1.observe($('stage'));
+function tick(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(on){t+=dt*sp;if(t>s.d+1.2)t=0;t=Math.min(t,s.d+1.3);frame()}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+}
+</script></body></html>
